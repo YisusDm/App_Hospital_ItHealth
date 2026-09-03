@@ -1,0 +1,68 @@
+<div class="table-container">
+  <h3 class="text-center">Pacientes</h3>
+  <div class="d-flex justify-content-end align-items-center">
+    <div class="d-flex align-items-center">
+      <input
+        type="number"
+        class="form-control form-control-sm me-2"
+        style="width: 150px;"
+        placeholder="Buscar por ID"
+        [(ngModel)]="searchId"
+        (keyup.enter)="searchPacienteById()"
+        #searchInput>
+      <button class="btn btn-primary btn-sm mx-2" (click)="searchPacienteById()">
+        <i class="bi bi-search"></i> Buscar
+      </button>
+      <button class="btn btn-secondary btn-sm mx-2" (click)="onCreatePaciente()">
+        <i class="bi bi-person-plus-fill"></i> Crear Paciente
+      </button>
+    </div>
+  </div>
+  <br>
+  <table class="table table-striped table-bordered">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Nombre</th>
+        <th>Tipo Documento</th>
+        <th>Número Documento</th>
+        <th>Género</th>
+        <th>Correo Electrónico</th>
+        <th>Teléfono</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+      </thead>
+      <tbody>
+        <tr
+          *ngFor="let paciente of PacienteList; let i = index; let isEven = even"
+          [ngClass]="{'table-secondary': isEven}"
+          >
+          <td>{{ i + 1 }}</td>
+          <td>{{ paciente.nombre }}</td>
+          <td>{{ getTipoDocumentoNombre(paciente.tipoDocumento) }}</td>
+          <td>{{ paciente.numeroDocumento }}</td>
+          <td>{{ paciente.genero }}</td>
+          <td>{{ paciente.correoElectronico || '-' }}</td>
+          <td>{{ paciente.telefono || '-' }}</td>
+          <td>{{ paciente.activo === 1 ? 'Activo' : 'Inactivo' }}</td>
+          <td>
+            <button class="btn btn-warning btn-sm"
+              (click)="onEditPaciente(paciente)">
+              <i class="bi bi-pencil-square"></i> Editar
+            </button>
+            <button class="btn btn-danger btn-sm mx-2"
+              (click)="onDeletePaciente(paciente.id)">
+              <i class="bi bi-trash"></i> Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+</div>
+
+@if (showModal) {
+  <div class="content-modal">
+    <app-form [itemSelected]="itemSelected" (pacienteSaved)="loadPacientes()" (close)="onCloseModal($event)"></app-form>
+  </div>
+}

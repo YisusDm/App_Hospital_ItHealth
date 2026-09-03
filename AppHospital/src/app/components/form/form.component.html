@@ -1,0 +1,140 @@
+<div class="container content-form">
+  <div class="card mt-4 mx-auto" style="max-width: 600px">
+    <br>
+    <h3 class="text-center">
+      {{ itemSelected && itemSelected.id ? "Editar Paciente" : "Paciente"}}
+    </h3>
+    <form (ngSubmit)="onSubmit()">
+      <div class="card-body">
+        <div class="form-group">
+          <label for="tipoDocumento">Tipo Documento:</label>
+          <select
+            id="tipoDocumento"
+            class="form-control"
+            [(ngModel)]="itemSelected.tipoDocumento"
+            name="tipoDocumento"
+          >
+            <option [value]="null">Seleccione...</option>
+            <option [value]="1">Cédula Ciudadanía</option>
+            <option [value]="2">Cédula Extranjera</option>
+            <option [value]="3">Tarjeta Identidad</option>
+            <option [value]="4">Pasaporte</option>
+            <option [value]="5">NIT</option>
+            <option [value]="6">Registro Civil</option>
+            <option [value]="7">Permiso Especial de Permanencia</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="numeroDocumento">Número Documento:</label>
+          <input
+            type="number"
+            id="numeroDocumento"
+            class="form-control"
+            [(ngModel)]="itemSelected.numeroDocumento"
+            name="numeroDocumento"
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label for="nombre">Nombre:</label>
+          <input
+            type="text"
+            id="nombre"
+            class="form-control"
+            [(ngModel)]="itemSelected.nombre"
+            name="nombre"
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label for="fechaNacimiento">Fecha de Nacimiento:</label>
+          <input
+            type="date"
+            id="fechaNacimiento"
+            class="form-control"
+            [(ngModel)]="fechaNacimientoString"
+            name="fechaNacimiento"
+            required
+          >
+        </div>
+        <div class="form-group">
+          <label for="correoElectronico">Correo Electrónico:</label>
+          <input
+            type="email"
+            id="correoElectronico"
+            class="form-control"
+            [(ngModel)]="itemSelected.correoElectronico"
+            name="correoElectronico"
+          >
+        </div>
+        <div class="form-group">
+          <label for="genero">Género:</label>
+          <select
+            id="genero"
+            class="form-control"
+            [(ngModel)]="itemSelected.genero"
+            name="genero"
+            required
+          >
+            <option value="">Seleccione...</option>
+            <option value="M">Masculino</option>
+            <option value="F">Femenino</option>
+            <option value="O">Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="direccion">Dirección:</label>
+          <input
+            type="text"
+            id="direccion"
+            class="form-control"
+            [(ngModel)]="itemSelected.direccion"
+            name="direccion"
+          >
+        </div>
+        <div class="form-group">
+          <label for="telefono">Teléfono:</label>
+          <input
+            type="text"
+            id="telefono"
+            class="form-control"
+            [(ngModel)]="itemSelected.telefono"
+            name="telefono"
+          >
+        </div>
+        <div class="form-group">
+          <label for="activo">Estado:</label>
+          <select
+            id="activo"
+            class="form-control"
+            [(ngModel)]="itemSelected.activo"
+            name="activo"
+            required
+          >
+            <option [value]="1">Activo</option>
+            <option [value]="2">Inactivo</option>
+          </select>
+        </div>
+        <br>
+        <div class="d-flex justify-content-between align-items-center">
+          <div>
+            @if (itemSelected.id === 0) {
+              <button type="submit" class="btn btn-success btn-sm mx-2">
+                <i class="bi bi-sd-card-fill"></i> Guardar
+              </button>
+            } @else {
+              <button type="submit" class="btn btn-warning btn-sm mx-2">
+                <i class="bi bi-pencil-square"></i> Editar
+              </button>
+            }
+          </div>
+          <div>
+            <button type="submit" class="btn btn-danger btn-sm mx-2" (click)="closeModal($event)">
+              <i class="bi bi-close"></i> Cancelar
+            </button>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>
